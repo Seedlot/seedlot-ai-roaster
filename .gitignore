@@ -1,0 +1,25 @@
+# Claude Code local files (contains API keys, machine name)
+CLAUDE.local.md
+
+# Session files (personal)
+SESSION.md
+
+# Personal roast data
+profiles/
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
+# Node modules (if using any tooling)
+node_modules/
