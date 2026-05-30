@@ -4,6 +4,48 @@ Reference profiles from the ROEST public library for learning curve design patte
 
 ---
 
+## SR 200g IT/BT
+**Type**: Bean/Inlet temperature profile
+**Batch size**: 200g
+**Preheat air temp**: 191°C
+**End condition**: Dev time %, 15%
+
+### Bean/Inlet Temperature Curve
+| Bean Temp | Inlet Temp | Notes |
+|-----------|------------|-------|
+| START | 232°C | Initial inlet reference |
+| 71°C | 296°C | Post-turning drying energy |
+| 88°C | 327°C | Early drying |
+| 104°C | 341°C | Drying / yellowing |
+| 121°C | 352°C | Late drying |
+| 132°C | 357°C | Maillard ramp |
+| 143°C | 363°C | Maillard |
+| 154°C | 366°C | Maillard peak |
+| 166°C | 366°C | Maintain momentum |
+| 171°C | 363°C | Begin inlet decline |
+| 177°C | 360°C | Approach first crack |
+| 182°C | 357°C | Ease heat |
+| 188°C | 346°C | First crack control |
+| 191°C | 338°C | Development decline |
+| 193°C | 332°C | Development decline |
+| 196°C | 324°C | Drop approach |
+| 199°C | 316°C | Drop / coast |
+
+### Fan & RPM
+- **Fan**: ~75% constant
+- **RPM**: ~45% constant
+
+### Key Observations
+1. **Bean temperature is the x-axis**; inlet temperature is the controlled y-axis.
+2. **Inlet temperatures above 260°C are expected** and must not be rejected as out-of-range.
+3. **Peak inlet is ~366°C**, then it declines through development to control momentum.
+4. **Drop target is bean temperature**, around 199°C in this reference, not the final inlet value.
+
+### Design Insight
+For generated 200g ROEST profiles, output `beanTempC` and inlet `tempC` for every curve point. In ROEST exports this maps to profile type `7` with temperature bezier points shaped as `[beanTempC, inletTempC]`.
+
+---
+
 ## Tim Wendelboe Kenya
 **Rating**: 4.83 stars (6 ratings, 1187 downloads)
 **Type**: Air temperature profile

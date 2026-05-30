@@ -28,8 +28,8 @@ Based on knowledge base scaling formulas:
 - Total time: ~8:30 (vs 7:00 for 50g dark)
 
 ### Tim Wendelboe Declining Curve Philosophy
-- Rise to peak temperature (253°C) at 07:30
-- Gentle decline through development (253 → 250°C)
+- Rise to peak inlet temperature (~366°C) as bean temperature enters late Maillard
+- Gentle inlet decline through development (346 → 316°C)
 - Coast finish prevents harsh/ashy notes
 - Natural process coffees benefit from this approach
 
@@ -46,32 +46,32 @@ Based on knowledge base scaling formulas:
 
 ---
 
-## Air Temperature Profile
+## Bean/Inlet Temperature Profile
 
-### 9-Point Wendelboe-Style Curve for 200g Dark Roast
+### 9-Point Controlled Bean/Inlet Curve for 200g Dark Roast
 
-| Time | Air Temp | Phase/Notes |
-|------|----------|-------------|
-| 00:00 | 250°C | Charge (medium density @ 200g) |
-| 00:30 | 170°C | Post-charge drop |
-| 01:30 | 185°C | Begin gentle rise |
-| 03:30 | 210°C | Drying complete |
-| 05:30 | 235°C | Approaching first crack |
-| 06:45 | 248°C | First crack expected |
-| 07:30 | 253°C | **Peak** - mid development |
-| 08:00 | 251°C | Slight decline (Wendelboe style) |
-| 08:30 | 250°C | **DROP** - coast finish |
+| Bean Temp | Inlet Temp | Phase/Notes |
+|-----------|------------|-------------|
+| 71°C | 296°C | Drying energy |
+| 104°C | 341°C | Yellowing |
+| 132°C | 357°C | Maillard ramp |
+| 154°C | 366°C | Maillard peak |
+| 166°C | 366°C | Maintain momentum |
+| 177°C | 360°C | Approaching first crack |
+| 188°C | 346°C | FC / early development |
+| 193°C | 332°C | Development coast |
+| 199°C | 316°C | **DROP** - declining finish |
 
-*Declining end curve: Rises to peak at 07:30, then coasts down - targeting just touching second crack*
+*Declining end curve: inlet rises to a 366°C peak, then coasts down as bean temperature approaches drop.*
 
 ### Key Curve Features
 | Feature | Description |
 |---------|-------------|
 | Curve shape | Wendelboe declining end |
 | Control points | 9 (precise, smooth transitions) |
-| Post-charge drop | 250°C → 170°C (sharp) |
-| Rise pattern | Gradual 170 → 253°C over 7 minutes |
-| Development | 253°C → 250°C (coasting decline) |
+| Control mode | Bean/inlet temperature, not air temperature |
+| Rise pattern | Controlled 296 → 366°C inlet as bean temp moves 71 → 166°C |
+| Development | 346°C → 316°C inlet decline as bean temp moves 188 → 199°C |
 
 ---
 
@@ -82,9 +82,9 @@ Based on knowledge base scaling formulas:
 | **Power** | 73% |
 | **Fan** | 72% |
 | **Drum** | 55 RPM |
-| **Preheat** | Standard ROEST warmup |
-| **End condition** | Manual @ 8:30 |
-| **Profile type** | Air temperature |
+| **Preheat** | 191°C air temp reference |
+| **End condition** | Dev time %, 15-21% depending target |
+| **Profile type** | Bean/Inlet temperature |
 
 ---
 
@@ -98,7 +98,7 @@ Based on knowledge base scaling formulas:
 | **Development time** | **1:45 (105 sec)** | 1:30-2:00 |
 | **Development ratio** | **~21%** | 18-23% |
 | Drop temp (bean) | 218°C | 215-222°C |
-| Drop temp (air) | 250°C | 248-255°C |
+| Drop control temp (inlet) | 316°C | 310-345°C |
 | Weight loss | 15-17% | 14-18% |
 
 *Note: Dark profile (~21% DTR) with Wendelboe declining curve - just touching second crack for body and sweetness while preserving origin character*
@@ -139,11 +139,11 @@ Based on knowledge base scaling formulas:
 - [ ] Listen for crack start
 - [ ] Note exact time and bean temp at FC
 - [ ] Crack should be moderate intensity
-- [ ] Temperature rising to peak (253°C air)
+- [ ] Inlet curve should already be declining or close to peak
 
 ### 7:30-8:30 (Development - Declining Curve)
-- [ ] Peak reached at 7:30 (253°C)
-- [ ] Coast down toward 250°C
+- [ ] Inlet heat coasting down through development
+- [ ] Bean temperature moving toward drop target
 - [ ] More smoke than light roast - normal for dark
 - [ ] Chocolate/caramel aromas intensifying
 - [ ] Watch for second crack approach - just touching is OK
@@ -184,7 +184,7 @@ Based on knowledge base scaling formulas:
 
 ## Critical: 200g Batch Size Warning
 
-**Air temp profiles can be unstable at 200g.** If you experience the roast running away (finishing 2-3 minutes early, compressed Maillard phase), switch to an **inlet temp or bean/inlet temp profile**. See `docs/roest-batch-size-skill.md` for the full explanation of the thermal mass feedback loop discovered at this batch size.
+**Air temp profiles can be unstable at 200g.** If you experience the roast running away (finishing 2-3 minutes early, compressed Maillard phase), switch to a **bean/inlet temp profile**. See `docs/roest-batch-size-skill.md` for the full explanation of the thermal mass feedback loop discovered at this batch size.
 
 ---
 

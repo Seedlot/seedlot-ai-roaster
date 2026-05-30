@@ -39,7 +39,7 @@ Read relevant knowledge files:
 knowledge/variables/density.md      # For altitude → charge temp
 knowledge/variables/processing.md   # For process-specific adjustments
 knowledge/variables/moisture.md     # For moisture adjustments
-knowledge/equipment/roest/batch-sizes.md  # For batch parameters
+docs/roest-batch-size-skill.md      # For ROEST batch parameters and 200g inlet profiles
 ```
 
 ### Step 3: Define Flavor Target
@@ -70,7 +70,7 @@ For **100g batches**:
 | Drum | 55 RPM |
 | Total time | 7:00-8:00 |
 
-For **200g batches** (IMPORTANT: use inlet/bean temp profiles, NOT air temp):
+For **200g batches** (IMPORTANT: use bean/inlet temp profiles, NOT air temp):
 | Parameter | Value |
 |-----------|-------|
 | Power | 73-75% |
@@ -87,9 +87,9 @@ Based on altitude/density:
 | 1000-1500 MASL | Medium | 225-230°C air / 155-160°C |
 | >1500 MASL | High | 235°C air / 165°C |
 
-### Step 6: Build Air Temperature Curve
+### Step 6: Build ROEST Control Curve
 
-Standard 9-point curve for 50g:
+Standard 9-point air-temperature curve for 50g:
 
 | Point | Time | Air Temp | Phase |
 |-------|------|----------|-------|
@@ -102,6 +102,22 @@ Standard 9-point curve for 50g:
 | 7 | 05:15 | 228°C | First crack window |
 | 8 | 06:00 | 238°C | Development |
 | 9 | 06:30 | 242°C | DROP |
+
+For 200g batches, build a 9-point bean/inlet-temperature curve instead. Bean temperature is the x-axis and inlet temperature is the controlled y-axis:
+
+| Point | Time | Bean Temp | Inlet Temp | Phase |
+|-------|------|-----------|------------|-------|
+| 1 | 01:00 | 71°C | 296°C | Drying energy |
+| 2 | 02:00 | 104°C | 341°C | Yellowing |
+| 3 | 03:20 | 132°C | 357°C | Maillard ramp |
+| 4 | 04:40 | 154°C | 366°C | Maillard peak |
+| 5 | 05:50 | 166°C | 366°C | Maintain momentum |
+| 6 | 06:40 | 177°C | 360°C | Approaching FC |
+| 7 | 07:20 | 188°C | 346°C | FC / early development |
+| 8 | 08:00 | 193°C | 332°C | Development coast |
+| 9 | 08:30-09:00 | 199°C | 316°C | DROP |
+
+Inlet curve points above 260°C are valid for 200g. Export this as ROEST profile type 7 with points shaped as `[beanTempC, inletTempC]`. Do not mix bean-temperature FC/drop values into an air-temp control curve.
 
 Adjust based on:
 - **High moisture (>12%)**: Extend points 3-5, give more drying time
@@ -116,7 +132,7 @@ When creating in the ROEST interface:
 2. Click "SAVE AS NEW" (shared profiles are read-only)
 3. Set profile name with prefix
 4. Set batch weight
-5. Edit Air temp curve with all points
+5. Edit the air, inlet, or bean/inlet curve with all points
 6. Set Fan and RPM per batch size
 7. Click "UPDATE PROFILE"
 8. Assign to machine (if configured)
@@ -126,7 +142,8 @@ When creating in the ROEST interface:
 Create a profile document in `profiles/` with:
 - Coffee details (origin, altitude, process, moisture)
 - Target flavor profile
-- Complete air temp curve
+- Complete control curve
+- For 200g, complete bean/inlet curve
 - Rationale for key decisions
 - During-roast checklist
 - Troubleshooting notes
@@ -138,7 +155,7 @@ Create a profile document in `profiles/` with:
 3. **Process matters**: Naturals need adequate development (45-80 sec)
 4. **Density drives charge**: Higher altitude = higher charge temp
 5. **9 control points**: More points = smoother curve
-6. **200g requires inlet temp**: Air temp profiles cause thermal mass feedback loop at 200g
+6. **200g requires bean/inlet temp**: Air temp profiles cause thermal mass feedback loop at 200g
 
 ## Quick Reference
 
