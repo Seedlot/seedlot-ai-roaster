@@ -80,7 +80,7 @@ Standard ROEST parameters:
 - **Higher power**: 73-75% (vs 63%)
 - **Lower fan**: 72% (vs 75%)
 - **Lower drum**: 55 RPM (vs 55 for 100g, same)
-- **Must use inlet temp or bean/inlet temp profile** (air temp control is unstable at this batch size)
+- **Must use bean/inlet temp profile** (air temp control is unstable at this batch size)
 
 ### 200g Settings Summary
 | Parameter | Value |
@@ -90,18 +90,26 @@ Standard ROEST parameters:
 | Drum | 55 RPM |
 | Total time | 8:00-9:00 |
 | First crack | 6:30-7:30 |
-| Profile type | **Inlet temp or Bean/Inlet temp** |
+| Profile type | **Bean/Inlet temp** |
 
-### 200g Inlet Temp Curve Template (Dark Roast)
-| Time | Inlet Temp | Phase |
-|------|------------|-------|
-| 00:00 | 220°C | Charge |
-| 02:00 | 280°C | Drying |
-| 04:00 | 320°C | Late drying / Maillard |
-| 06:00 | 335°C | Approaching FC |
-| 08:00 | 330°C | Development (declining) |
+### 200g Bean/Inlet Temp Curve Template (9 Point)
+For ROEST bean/inlet profiles, **bean temperature is the x-axis** and **inlet temperature is the y-axis**. Do not clamp inlet temperature to bean-temperature ranges; verified 200g inlet points exceed 260°C.
 
-*Based on a verified 200g dark roast profile using inlet temp control*
+| Bean Temp | Inlet Temp | Phase |
+|-----------|------------|-------|
+| 71°C | 296°C | Post-turning drying energy |
+| 104°C | 341°C | Drying / yellowing |
+| 132°C | 357°C | Maillard ramp |
+| 154°C | 366°C | Maillard peak |
+| 166°C | 366°C | Maintain momentum |
+| 177°C | 360°C | Approach first crack |
+| 188°C | 346°C | Ease heat through first crack |
+| 193°C | 332°C | Development decline |
+| 199°C | 316°C | Drop / coast |
+
+Reference preheat air temp: 191°C. Reference start inlet temp: 232°C.
+
+*Based on a verified ROEST Connect profile named "SR 200g IT/BT".*
 
 ---
 
@@ -113,7 +121,7 @@ Standard ROEST parameters:
 |------------|------------------------|-----|
 | 50g | Air temp (time-based) | Low thermal mass, fast air temp response, no overshoot |
 | 100g | Air temp (time-based) | Standard ROEST approach, adequate control |
-| 200g | **Inlet temp or Bean/Inlet temp** | High thermal mass causes air temp control instability |
+| 200g | **Bean/Inlet temp** | High thermal mass causes air temp control instability |
 
 ### Why Air Temp Profiles Fail at 200g
 
@@ -195,7 +203,7 @@ Smaller batches benefit from:
 
 ### Step 4: Select Profile Type
 - **50g/100g**: Use air temp profile (time → air temp)
-- **200g**: Use inlet temp or bean/inlet temp profile (see "Profile Type Selection" section)
+- **200g**: Use bean/inlet temp profile (bean temperature → inlet temperature; see "Profile Type Selection" section)
 
 ### Step 5: Adjust Temperature Curve
 Starting from baseline, adjust:
@@ -241,7 +249,7 @@ Options in ROEST:
 - Check fan is running
 
 ### 200g Roast Runs Away (too fast, compressed Maillard) [VERIFIED]
-- **Switch to inlet temp or bean/inlet temp profile** — air temp profiles cause uncontrolled inlet overshoot at 200g
+- **Switch to bean/inlet temp profile** — air temp profiles cause uncontrolled inlet overshoot at 200g
 - Check preheat air temp is set (not 0°C) — cold start worsens overshoot
 - Verify charge drum temp is adequate (>180°C) before loading beans
 - See "Profile Type Selection by Batch Size" section for full explanation
